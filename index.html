@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUR_stats · COMGES 9.1 — Red de Urgencia Coquimbo</title>
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--panel2:#f0f3f7;--ink:#15202b;--mut:#5a6b7b;--line:#dde4ec;--brand:#0072B2;--brand2:#009E73;--accent:#D55E00;
+ --shadow:0 1px 3px rgba(20,40,60,.08),0 10px 30px rgba(20,40,60,.07)}
+[data-theme="dark"]{--bg:#0e1621;--panel:#15202b;--panel2:#1b2836;--ink:#e7edf3;--mut:#9fb0c0;--line:#2a3a4a;--brand:#4ea8e0;--brand2:#4bd0a7;--accent:#ff8a4c;
+ --shadow:0 1px 3px rgba(0,0,0,.4),0 12px 34px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+.top{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.top b{letter-spacing:.3px}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:12.5px}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:7px 13px;font-size:13.5px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.wrap{max-width:900px;margin:0 auto;padding:34px 20px 70px}
+h1{font-size:30px;letter-spacing:-.5px;margin:.1em 0 .1em}
+.lead{color:var(--mut);font-size:16px}
+.src{color:var(--mut);font-size:12.5px}
+.hero{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;margin:22px 0 10px;padding:20px 22px;border-radius:16px;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));box-shadow:var(--shadow)}
+.hero .v{font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.hero .v small{font-size:18px;font-weight:700;color:var(--mut)}
+.hero .l{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hero .s{font-size:13px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);transition:.18s}
+a.card:hover{transform:translateY(-3px);border-color:var(--brand)}
+a.card .ic{font-size:30px}
+a.card h3{margin:.4em 0 .2em;font-size:19px}
+a.card p{margin:0;color:var(--mut);font-size:14px}
+a.card .go{margin-top:12px;color:var(--brand);font-weight:700;font-size:14px}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--mut);margin-top:24px}
+ul{margin:.4em 0;padding-left:1.2em}
+.foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:36px}
+</style></head>
+<body>
+<div class="top">
+  <b>SUR_stats</b><span class="pill">COMGES 9.1 · 2026</span>
+  <span class="sp"></span>
+  <button class="btn" id="themeBtn">🌙 Oscuro</button>
+</div>
+<div class="wrap">
+  <h1>Red de Urgencia — Servicio de Salud Coquimbo</h1>
+  <p class="lead">Análisis del proceso de atención de urgencia y derivación a APS (<b>COMGES 9.1</b>), con foco en el <b>SUR Tongoy–Guanaqueros</b>.</p>
+  <p class="src">Fuente: Reporte COMGES 9_1 (Gestor de Reportes de Urgencia), base anonimizada · elaboración propia · periodo 01-01-2026 a 15-12-2026 · n = 7.649 atenciones.</p>
+
+  <div class="hero">
+    <div>
+      <div class="l">COMGES 9.1 (ene–dic)</div>
+      <div class="v">66,8<small>%</small></div>
+      <div class="s">IC95% 65,7–67,9 · 4.610/6.901 ENT · madura ene–oct 69,1%</div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="informe_comges91_sur_tongoy.html">
+      <div class="ic">📄</div>
+      <h3>Informe completo</h3>
+      <p>Indicador 9.1, cascada, sensibilidad, caracterización (demanda, población, morbilidad, gravedad, oportunidad, red), causas externas, foco Tongoy–Guanaqueros e interpretación salubrista. Botón imprimir/PDF.</p>
+      <div class="go">Abrir informe →</div>
+    </a>
+    <a class="card" href="dashboard_comges91_sur_tongoy.html">
+      <div class="ic">📊</div>
+      <h3>Dashboard interactivo</h3>
+      <p>KPIs y gráficos filtrables por tipo de dispositivo (SAPU, SAR, Hospital, CESFAM, Tongoy–Guanaqueros local), con lectura dinámica.</p>
+      <div class="go">Abrir dashboard →</div>
+    </a>
+  </div>
+
+  <div class="note">
+    <b>Definiciones POR VALIDAR (Ficha Técnica COMGES 2026):</b> ENT = HTA I10–I15, diabetes E10–E14, asma/EPOC J40–J47; atención efectiva = cita de seguimiento con Estado "VISITADO". Meta vigente no disponible → no se juzga cumplimiento.
+    <ul>
+      <li>La base cubre la <b>red completa (40 establecimientos)</b>, no solo el SUR Tongoy.</li>
+      <li>Nov–dic están afectados por <b>censura</b> (citas pendientes); usar la ventana madura.</li>
+      <li>Publicación de <b>solo datos agregados</b> (celdas n&lt;5 suprimidas). La base a nivel de registro no se publica (privacidad, Ley 19.628/20.584).</li>
+    </ul>
+  </div>
+
+  <p class="foot">Repositorio <b>SUR_stats</b> · elaboración propia · documento para validación técnica interna.</p>
+</div>
+<script>
+(function(){let t='light';try{t=localStorage.getItem('comges_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+ document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent=t==='dark'?'☀ Claro':'🌙 Oscuro';})();
+document.getElementById('themeBtn').onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+ document.documentElement.setAttribute('data-theme',t);this.textContent=t==='dark'?'☀ Claro':'🌙 Oscuro';try{localStorage.setItem('comges_theme',t)}catch(e){}};
+</script>
+</body></html>

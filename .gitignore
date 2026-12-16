@@ -1,0 +1,12 @@
+# Datos a nivel de registro — NO publicar (privacidad, Ley 19.628 / 20.584)
+*.csv
+*.xlsx
+*.xlsm
+data/
+base_limpia.csv
+ANONIMIZADO_*.csv
+
+# temporales
+__pycache__/
+*.pyc
+.DS_Store
