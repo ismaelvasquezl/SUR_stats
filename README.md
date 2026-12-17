@@ -14,6 +14,8 @@ El indicador "COMGES 9.1" (proceso de urgencia → derivación de ENT a APS con 
 | `informe_tongoy_guanaqueros_comges91.html` | **Informe del establecimiento** (Tongoy–Guanaqueros) con criterio de **pertinencia clínica**. Resultado principal. |
 | `informe_comges91_sur_tongoy.html` | Informe de la **red completa** (40 establecimientos, criterio crudo). Cotejo con el total. |
 | `dashboard_comges91_sur_tongoy.html` | Dashboard interactivo de la red, filtrable por dispositivo. |
+| `calcular_comges91.py` | Script reproducible: calcula el 9.1 (+ mensual, por patología, QA) sobre un reporte ya depurado. |
+| `criterios_pertinencia.json` | Guía editable de pertinencia (qué seguimiento es atingente por grupo) + lista "a revisar". |
 | `.gitignore` | Ignora `*.csv`/`*.xlsx`/`data/` — la base a nivel de registro no se versiona. |
 
 Todos los HTML son **autocontenidos** (Chart.js embebido), con tema claro/oscuro y botón de impresión; funcionan en GitHub Pages sin dependencias externas y publican **solo datos agregados**.
@@ -41,6 +43,15 @@ Todos los HTML son **autocontenidos** (Chart.js embebido), con tema claro/oscuro
 - **n local bajo** (159 ENT): intervalos amplios; cautela en cortes mensuales/subgrupos.
 - Pertinencia definida por **revisión manual**: conviene formalizarla como regla escrita para reproducibilidad.
 - La base es el reporte comunal; el foco local se obtiene filtrando Establecimiento de Atención a SAPU Tongoy + PSR Guanaqueros.
+
+## Reproducibilidad mensual
+
+La pertinencia de la atención efectiva es **caso a caso** (una misma prestación puede ser pertinente o no según el diagnóstico), así que no se puede automatizar del todo: el número autoritativo es la **depuración manual** del equipo. El flujo reproducible es:
+
+1. Depurar el reporte del mes siguiendo `criterios_pertinencia.json` (dejar en blanco la cita de seguimiento cuando no es atingente al diagnóstico).
+2. Ejecutar: `python3 calcular_comges91.py reporte_depurado.csv` (requiere `pandas`). Entrega el 9.1 con IC95 %, el desglose mensual y por patología, y un **pre-chequeo QA** que marca las prestaciones "a revisar" que hayan quedado como efectivas.
+
+La **carta de control (p-chart)** del informe ayuda a distinguir señal de ruido: con el n local, casi toda la variación mensual es común (no hay que reaccionar a un mes aislado). En 2026, **enero** quedó bajo el límite inferior de control (causa especial a revisar).
 
 ## Privacidad (Ley 19.628 / 20.584)
 

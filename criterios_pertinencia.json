@@ -1,0 +1,39 @@
+{
+  "titulo": "Guía de pertinencia — COMGES 9.1 (uso interno, no vigente en norma 2026)",
+  "principio": "La 'atencion efectiva' cuenta solo si el seguimiento en APS es ATINGENTE al diagnostico de la urgencia. La pertinencia es CASO A CASO: esta guia orienta la depuracion manual; no la reemplaza.",
+  "como_se_usa": "1) El equipo depura el reporte: deja en blanco (o marca) la cita de seguimiento cuando NO es atingente. 2) Se corre calcular_comges91.py sobre el archivo depurado: efectiva = cita VISITADO. El script ademas hace un pre-chequeo QA que lista las prestaciones 'a revisar' que hayan quedado como efectivas, para verificar la depuracion.",
+  "grupos_ent": {
+    "HTA": "I10-I15",
+    "Diabetes": "E10-E14",
+    "Asma/EPOC": "J40-J47"
+  },
+  "seguimiento_tipicamente_pertinente": {
+    "HTA": [
+      "Control de salud cardiovascular (PSCV)",
+      "Consulta/consulta abreviada medica de morbilidad",
+      "Curacion/urgencia relacionada"
+    ],
+    "Diabetes": [
+      "Control cardiovascular (PSCV)",
+      "Consulta medica de morbilidad",
+      "Toma de muestra SOLO si es para control glicemico/metabolico",
+      "Podologia si hay pie diabetico"
+    ],
+    "Asma/EPOC": [
+      "Control Sala IRA / Sala ERA",
+      "Consulta medica de morbilidad respiratoria",
+      "Kinesiologia respiratoria"
+    ]
+  },
+  "revisar_siempre_en_ENT": [
+    "TOMA DE MUESTRA (extracción de sangre, etc)",
+    "EXAMEN DE MEDICINA PREVENTIVA DEL ADULTO ( EMPA )",
+    "CONSULTA SOCIAL",
+    "CONTROL DE SALUD MENTAL",
+    "ELECTROCARDIOGRAMA",
+    "PODOLOGO",
+    "CONSULTA TECNOLOGO MEDICO POR VICIO DE REFRACCION"
+  ],
+  "nota_causa_externa": "Para lesion autoinfligida / agresion / maltrato (fuera del 9.1 ENT), el seguimiento pertinente es salud mental / consulta social / medico. Ahi CONSULTA SOCIAL y CONTROL DE SALUD MENTAL SI son pertinentes.",
+  "fuente": "Derivada de la depuracion manual ene-dic 2026 (SAPU Tongoy + Posta Guanaqueros)."
+}
