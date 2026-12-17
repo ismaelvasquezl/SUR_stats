@@ -107,7 +107,7 @@ hr{border:none;border-top:1px solid var(--line);margin:1.5em 0}
 <b>Alcance y supuestos (leer primero).</b>
 <ul class="tight">
 <li><b>La base cubre toda la red de urgencia del Servicio (40 establecimientos)</b>, no solo el SUR Tongoy. El indicador se calcula a nivel de red (como corresponde al COMGES 9.1) y se agrega un <b>foco específico Tongoy–Guanaqueros</b> (§8).</li>
-<li><b>Definiciones operacionales POR VALIDAR</b> contra la Ficha Técnica COMGES 2026: <i>ENT</i> = egresos con CIE-10 de HTA (I10–I15), diabetes (E10–E14) y asma/EPOC (J40–J47); <i>atención efectiva</i> = cita de seguimiento en APS con Estado = "VISITADO". La <b>meta vigente no fue aportada</b>, por lo que no se juzga cumplimiento.</li>
+<li><b>Vigencia:</b> este indicador <b>ya no forma parte del COMGES 2026</b> (las Orientaciones Técnicas 2026 reorganizan los compromisos en N°1 a N°6 y no lo incluyen); se calcula con el <b>criterio histórico</b> (2021–2024) y no hay meta ministerial 2026. Definiciones: <i>ENT</i> = CIE-10 de HTA (I10–I15), diabetes (E10–E14) y asma/EPOC (J40–J47); <i>atención efectiva</i> = cita de seguimiento con Estado = "VISITADO".</li>
 <li><b>Privacidad (Ley 19.628 / 20.584):</b> la columna <i>Domicilio</i> llegó con calle y número sin anonimizar; <b>se eliminó</b> y el territorio se aproxima por Establecimiento de Inscripción. Identificadores ya venían seudonimizados.</li>
 </ul>
 </div>
@@ -160,7 +160,7 @@ hr{border:none;border-top:1px solid var(--line);margin:1.5em 0}
   <figure class="card"><div class="tit">Si la ficha exige un plazo, el indicador baja mucho</div>
     <div class="sub">% con atención efectiva dentro del plazo (desde el egreso de urgencia)</div>
     <div class="chartbox"><canvas id="chSens"></canvas></div>
-    <figcaption>Sensibilidad crítica: "efectiva sin límite de tiempo" 66,8% vs ≤30 días 55,7% vs ≤7 días 36,8%. El plazo oficial debe confirmarse en la ficha 2026.</figcaption>
+    <figcaption>Sensibilidad crítica: "efectiva sin límite de tiempo" 66,8% vs ≤30 días 55,7% vs ≤7 días 36,8%. El plazo depende del criterio que se adopte (el indicador no está en la norma 2026).</figcaption>
   </figure>
 </div>
 
@@ -270,9 +270,9 @@ hr{border:none;border-top:1px solid var(--line);margin:1.5em 0}
 <h2 id="calidad">10 · Calidad de datos (auditoría)</h2>
 <div class="card" style="overflow:auto"><table id="tQa"><thead><tr><th>Dimensión</th><th>Hallazgo</th><th>Severidad</th><th>Regla aplicada</th></tr></thead><tbody></tbody></table></div>
 
-<h2 id="metodo">11 · Definiciones, límites y por validar</h2>
+<h2 id="metodo">11 · Definiciones y límites</h2>
 <div class="grid g2">
-<div class="card"><h3 style="margin-top:0">Definiciones operacionales (por validar)</h3>
+<div class="card"><h3 style="margin-top:0">Definiciones operacionales (criterio histórico)</h3>
 <ul class="tight">
 <li><b>ENT</b>: HTA I10–I15, Diabetes E10–E14, Asma/EPOC J40–J47. La base no incluye ERC ni otras ENT.</li>
 <li><b>Atención efectiva</b>: cita de seguimiento con Estado "VISITADO". Variantes: sobre consultan (indicador) vs sobre derivados (asistencia 80%).</li>
@@ -281,7 +281,7 @@ hr{border:none;border-top:1px solid var(--line);margin:1.5em 0}
 </ul></div>
 <div class="card"><h3 style="margin-top:0">Límites declarados</h3>
 <ul class="tight">
-<li><b>Meta vigente no disponible</b> → no se juzga cumplimiento.</li>
+<li><b>Fuera del COMGES 2026</b> (indicador no vigente en norma) → cálculo con criterio histórico, sin meta ministerial.</li>
 <li><b>Censura</b> nov–dic (citas pendientes).</li>
 <li><b>Tiempo de atención</b> ambiguo (espera vs duración).</li>
 <li><b>Sin variable sexo</b> → sin pirámide por sexo.</li>
@@ -290,7 +290,7 @@ hr{border:none;border-top:1px solid var(--line);margin:1.5em 0}
 <li>Base = <b>red completa</b>, no solo SUR Tongoy.</li>
 </ul></div>
 </div>
-<div class="note" style="margin-top:14px"><b>Datos que afinarían el análisis:</b> Ficha Técnica COMGES 9.1 2026 (definición oficial de ENT, de atención efectiva, plazo y meta), per cápita FONASA por establecimiento y grupo quinquenal/sexo, y diccionario oficial de categorías de Estado Cita y Destino Alta.</div>
+<div class="note" style="margin-top:14px"><b>Nota de vigencia:</b> las Orientaciones Técnicas COMGES 2026 reorganizan los compromisos en N°1 a N°6 y <b>no incluyen</b> este indicador de urgencia→APS. Se calcula con el criterio histórico (2021–2024) como gestión interna. <b>Datos que afinarían el análisis:</b> per cápita FONASA por establecimiento y grupo quinquenal/sexo, y diccionario oficial de Estado Cita y Destino Alta.</div>
 
 <p class="foot">Elaboración propia a partir del Reporte COMGES 9_1 (Gestor de Reportes de Urgencia), base anonimizada · Periodo 01-01-2026 a 15-12-2026 · Metodología reproducible (Python/pandas; IC95% Wilson) · Documento para validación técnica interna.</p>
 

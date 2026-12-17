@@ -1,47 +1,50 @@
-# COMGES 9.1 — Red de Urgencia (Servicio de Salud Coquimbo) · Foco SUR Tongoy–Guanaqueros
+# SUR_stats — COMGES 9.1 (Urgencia → APS en ENT) · Tongoy–Guanaqueros
 
-Análisis descriptivo y del indicador **COMGES 9.1** (derivación de pacientes con ENT desde urgencia a APS con atención efectiva) a partir del *Reporte COMGES 9_1* del Gestor de Reportes de Urgencia. Periodo **01-01-2026 a 15-12-2026** · **7.649 atenciones** · **40 establecimientos**.
+Continuidad de cuidados desde urgencia hacia APS en enfermedades no transmisibles (ENT), con foco en el **SAPU Tongoy y la Posta de Salud Rural Guanaqueros**, y cotejo con la red completa del Servicio de Salud Coquimbo. Fuente: *Reporte COMGES 9_1* (Gestor de Reportes de Urgencia), base anonimizada, ene–dic 2026.
 
-## Contenido del repositorio
+## ⚠️ Nota de vigencia normativa
+
+El indicador "COMGES 9.1" (proceso de urgencia → derivación de ENT a APS con atención efectiva) **ya no forma parte del COMGES 2026**: las *Orientaciones Técnicas COMGES 2026* reorganizan los compromisos en **N°1 a N°6** y no lo incluyen (verificado en el documento oficial, 146 páginas). Se calcula aquí como **indicador interno de gestión del establecimiento**, siguiendo el criterio histórico (marco 2021–2024). No existe meta ministerial 2026.
+
+## Contenido
 
 | Archivo | Descripción |
 |---|---|
-| `informe_comges91_sur_tongoy.html` | Informe completo: resumen ejecutivo, indicador 9.1, cascada, sensibilidad, caracterización (demanda, población, morbilidad, gravedad, oportunidad, red), causas externas, foco Tongoy–Guanaqueros, interpretación salubrista, calidad de datos. Tema claro/oscuro + botón imprimir/PDF. |
-| `dashboard_comges91_sur_tongoy.html` | Dashboard interactivo con KPIs y gráficos filtrables por tipo de dispositivo (SAPU, SAR, Hospital, CESFAM, Tongoy–Guanaqueros local). |
+| `index.html` | Portada del repositorio (enlaza los tres informes). |
+| `informe_tongoy_guanaqueros_comges91.html` | **Informe del establecimiento** (Tongoy–Guanaqueros) con criterio de **pertinencia clínica**. Resultado principal. |
+| `informe_comges91_sur_tongoy.html` | Informe de la **red completa** (40 establecimientos, criterio crudo). Cotejo con el total. |
+| `dashboard_comges91_sur_tongoy.html` | Dashboard interactivo de la red, filtrable por dispositivo. |
+| `.gitignore` | Ignora `*.csv`/`*.xlsx`/`data/` — la base a nivel de registro no se versiona. |
 
-Ambos HTML son **autocontenidos** (Chart.js embebido) y funcionan en GitHub Pages sin dependencias externas. Solo contienen **datos agregados**.
+Todos los HTML son **autocontenidos** (Chart.js embebido), con tema claro/oscuro y botón de impresión; funcionan en GitHub Pages sin dependencias externas y publican **solo datos agregados**.
 
-## Resultado principal
+## Resultados
 
-- **COMGES 9.1 (ene–dic 2026): 66,8 %** (IC95 % 65,7–67,9; 4.610/6.901 ENT).
-- **9.1 madura (ene–oct): 69,1 %** — referencia estable, sin los meses censurados.
-- Entre los pacientes efectivamente citados, **80 %** asiste. La brecha principal es la **no-generación de la cita de derivación** (16,5 % de los ENT sale de urgencia sin cita), no la inasistencia.
-- **Índice de urgencialización (C4–C5): 61,4 %**.
+**Tongoy–Guanaqueros (criterio de pertinencia clínica):**
+- **COMGES 9.1 = 50,3 %** (IC95 % 42,6–58,0; 80/159 ENT). Madura ene–oct: 54,2 %.
+- Con criterio **crudo** (cualquier cita "VISITADO") daba 61,0 %; la depuración por pertinencia (descartar seguimientos no atingentes como la "toma de muestra") baja ~11 puntos.
+- Por patología: **HTA 37,9 %** (brecha principal), Diabetes 43,8 %, Asma/EPOC 60,0 %.
+- Fuga principal: 61 ENT sin derivación pertinente registrada.
 
-## Definiciones operacionales (POR VALIDAR contra la Ficha Técnica COMGES 2026)
+**Red completa (cotejo):** 66,8 % (IC95 % 65,7–67,9; 4.610/6.901 ENT), madura ene–oct 69,1 %; índice de urgencialización C4–C5 = 61,4 %.
 
-- **ENT**: egresos CIE-10 de HTA (I10–I15), diabetes (E10–E14) y asma/EPOC (J40–J47).
-- **Atención efectiva**: cita de seguimiento en APS con `Estado Cita = VISITADO`.
-- **Derivación**: existencia de cita APS generada desde la urgencia.
-- **Unidad**: atención (principal); persona como sensibilidad.
-- **Meta**: no aportada → no se juzga cumplimiento.
+## Definiciones operacionales
+
+- **ENT**: HTA (I10–I15), Diabetes (E10–E14), Asma/EPOC (J40–J47).
+- **Atención efectiva pertinente**: cita de seguimiento "VISITADO" cuyo tipo de prestación es atingente al diagnóstico de la urgencia (crisis hipertensiva → control cardiovascular/médico; lesión autoinfligida/violencia → salud mental/social; etc.). Depuración caso a caso por el equipo local.
+- **Derivación pertinente**: existencia de cita atingente generada desde la urgencia.
+- **IC95 %**: método de Wilson.
 
 ## Advertencias metodológicas
 
 - **Censura a la derecha** en nov–dic (citas de atenciones recientes aún pendientes): usar la ventana madura.
-- **Tiempo de Atención** ambiguo (no distingue espera de duración) → no se calcula la meta C2 ≤30 min.
-- Sin variable **sexo** (no hay pirámide por sexo) ni **denominador poblacional** por establecimiento.
-- La base es la **red completa**, no solo el SUR Tongoy.
+- **n local bajo** (159 ENT): intervalos amplios; cautela en cortes mensuales/subgrupos.
+- Pertinencia definida por **revisión manual**: conviene formalizarla como regla escrita para reproducibilidad.
+- La base es el reporte comunal; el foco local se obtiene filtrando Establecimiento de Atención a SAPU Tongoy + PSR Guanaqueros.
 
 ## Privacidad (Ley 19.628 / 20.584)
 
-- La columna **Domicilio llegó sin anonimizar** (calle y número) → **se eliminó**; el territorio se aproxima por Establecimiento de Inscripción.
-- Identificadores ya venían seudonimizados (`ID_PERSONA`, `ID_PROFESIONAL`).
-- **No subir datos a nivel de fila a un repositorio público.** Estos HTML publican solo agregados (celdas con n < 5 suprimidas). La base depurada a nivel de registro, si se usa, debe mantenerse privada (añadir a `.gitignore`).
-
-## Reproducibilidad
-
-Procesamiento en Python (pandas); IC95 % por método de Wilson. Pipeline: perfilado → auditoría de calidad → variables derivadas → agregados (`analysis.json`, `dash.json`) → generación de HTML con Chart.js local.
+Se publican solo agregados (celdas con n < 5 suprimidas). La columna *Domicilio* del reporte original llegó sin anonimizar y se eliminó. **No subir datos a nivel de registro a este repositorio público** (protegido por `.gitignore`).
 
 ---
 *Elaboración propia. Documento para validación técnica interna.*
