@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="es" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitácora de desarrollo · SUR_stats (COMGES 9.1)</title>
+<style>
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --panel2:#f0f3f7; --ink:#15202b; --mut:#5a6b7b;
+  --line:#dde4ec; --brand:#0072B2; --brand2:#009E73; --accent:#D55E00; --warn:#E69F00;
+  --shadow:0 1px 3px rgba(20,40,60,.08),0 8px 24px rgba(20,40,60,.06);
+  --c1:#0072B2;--c2:#D55E00;--c3:#009E73;--c4:#E69F00;--c5:#CC79A7;--c6:#56B4E9;--c7:#8a8f98;--c8:#333333;
+  --good:#1a7f5a;--goodbg:#e4f5ec;--bad:#b4530f;--badbg:#fcefe2;
+}
+[data-theme="dark"]{
+  --bg:#0e1621; --panel:#15202b; --panel2:#1b2836; --ink:#e7edf3; --mut:#9fb0c0;
+  --line:#2a3a4a; --brand:#4ea8e0; --brand2:#4bd0a7; --accent:#ff8a4c; --warn:#f0b445;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --c1:#56B4E9;--c2:#ff8a4c;--c3:#4bd0a7;--c4:#f0c05a;--c5:#e49ac6;--c6:#8fd3ff;--c7:#9aa4af;--c8:#cfd8e0;
+  --good:#5fd9a7;--goodbg:#10342a;--bad:#ffb07a;--badbg:#3a2415;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--panel) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 20px;
+  display:flex;align-items:center;gap:14px}
+.topbar b{font-size:15px;letter-spacing:.2px}
+.topbar .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;
+  padding:7px 13px;font-size:13.5px;cursor:pointer;font-weight:600;transition:.15s}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 90px}
+h1{font-size:30px;line-height:1.2;margin:.2em 0 .1em;letter-spacing:-.4px}
+h2{font-size:22px;margin:1.9em 0 .5em;padding-top:.5em;border-top:2px solid var(--line);letter-spacing:-.2px}
+h3{font-size:17px;margin:1.4em 0 .4em;color:var(--brand)}
+.lead{color:var(--mut);font-size:16px}
+.src{color:var(--mut);font-size:12.5px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi .v{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1}
+.kpi .v small{font-size:16px;font-weight:700;color:var(--mut)}
+.kpi .l{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.kpi .s{font-size:12.5px;color:var(--mut)}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--panel)),var(--panel));
+  border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line))}
+.hero .v{font-size:52px}
+.chartbox{position:relative;height:300px}
+.chartbox.sm{height:240px}.chartbox.lg{height:360px}
+figure{margin:0}
+figcaption{font-size:12.5px;color:var(--mut);margin-top:8px}
+.tit{font-weight:700;font-size:15px;margin-bottom:2px}
+.sub{font-size:12.5px;color:var(--mut);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:var(--panel2)}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.sev-ALTA{background:var(--badbg);color:var(--bad)} .sev-MEDIA{background:#fff4e0;color:#9a6a00}
+[data-theme="dark"] .sev-MEDIA{background:#3a2e12;color:#f0c05a}
+.sev-BAJA{background:var(--panel2);color:var(--mut)} .sev-OK{background:var(--goodbg);color:var(--good)}
+.block{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:14px 0}
+.block .d{font-weight:700} .block .lab{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.b-dato{border-color:var(--c1)} .b-lect{border-color:var(--c3)} .b-rec{border-color:var(--c2)} .b-lim{border-color:var(--c7)}
+.b-dato .lab{color:var(--c1)} .b-lect .lab{color:var(--good)} .b-rec .lab{color:var(--accent)} .b-lim .lab{color:var(--mut)}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.warnbox{background:var(--badbg);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:12px;padding:14px 16px;font-size:14px}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:12.5px;margin:2px 4px 2px 0}
+ul.tight{margin:.4em 0;padding-left:1.2em} ul.tight li{margin:.25em 0}
+.toc a{color:var(--brand);text-decoration:none} .toc a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid var(--line);margin:1.5em 0}
+.foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:40px}
+.hm{display:grid;gap:2px;font-size:10px}
+.hm .cell{height:16px;border-radius:3px}
+.hm .rowlab{font-size:11px;color:var(--mut);display:flex;align-items:center}
+@media print{
+  .topbar,.noprint{display:none!important}
+  body{background:#fff;font-size:11.5pt}
+  .wrap{max-width:100%;padding:0}
+  .card{box-shadow:none;break-inside:avoid;border:1px solid #ccc}
+  h2{break-after:avoid} figure,.chartbox{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+ 
+.toc{columns:2;gap:24px;font-size:14px}
+@media(max-width:700px){.toc{columns:1}}
+.toc a{display:block;padding:3px 0;color:var(--brand);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.tl{position:relative;margin:0;padding:0 0 0 26px;list-style:none}
+.tl:before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl>li{position:relative;margin:0 0 18px}
+.tl>li:before{content:"";position:absolute;left:-23px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px var(--panel)}
+.step{font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--mut);text-transform:uppercase}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px}
+.k{font-weight:700;color:var(--brand)}
+.fix{border-left:4px solid var(--accent);background:var(--badbg);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:14px}
+.ok{color:var(--good);font-weight:700}
+</style></head><body>
+<div class="topbar noprint">
+  <b>Bitácora · SUR_stats</b><span class="pill">COMGES 9.1</span><span class="sp"></span>
+  <button class="btn" onclick="window.print()">🖨 Imprimir / PDF</button>
+  <button class="btn" id="themeBtn">🌙 Oscuro</button>
+</div>
+<div class="wrap">
+<h1>Bitácora de desarrollo</h1>
+<p class="lead">Registro paso a paso del análisis COMGES 9.1 (urgencia → APS en ENT) para el SAPU Tongoy y la Posta de Salud Rural Guanaqueros, y del repositorio <b>SUR_stats</b>.</p>
+<p class="src">Periodo de desarrollo: 16–17 de diciembre de 2026 · Elaboración propia · Metodología reproducible (Python/pandas; IC95% Wilson; HTML + Chart.js).</p>
+
+<div class="note">
+<b>Cómo leer esto.</b> Es el "detalle a detalle": qué se hizo, en qué orden, qué se decidió y por qué, y las correcciones honestas del camino. Los nombres <code>NN_script.py</code> son los pasos del pipeline reproducible.
+</div>
+
+<h2>Índice</h2>
+<div class="toc">
+<a href="#obj">1 · Objetivo y contexto</a>
+<a href="#f0">2 · Fase 0 — Encuadre</a>
+<a href="#base1">3 · Base 1 — Auditoría y hallazgos</a>
+<a href="#constr">4 · Construcción del análisis</a>
+<a href="#red">5 · Resultados de la red</a>
+<a href="#repo">6 · Repositorio GitHub</a>
+<a href="#vig">7 · La ficha 2026 y el hallazgo de vigencia</a>
+<a href="#ty">8 · Base depurada Tongoy–Guanaqueros</a>
+<a href="#temp">9 · Temporalidad y ciclo vital</a>
+<a href="#pchart">10 · Carta de control y criterios</a>
+<a href="#dec">11 · Decisiones metodológicas</a>
+<a href="#fix">12 · Correcciones (transparencia)</a>
+<a href="#std">13 · Estándares técnicos</a>
+<a href="#commits">14 · Cronología de commits</a>
+<a href="#lim">15 · Limitaciones y pendientes</a>
+</div>
+
+<h2 id="obj">1 · Objetivo y contexto</h2>
+<p>Analizar el funcionamiento del Servicio de Urgencia de Tongoy–Guanaqueros orientado al indicador <b>COMGES 9.1</b> (porcentaje de pacientes con enfermedades no transmisibles —ENT— que, tras consultar en urgencia, reciben derivación a APS con <b>atención efectiva</b>), con gráficos descriptivos de alto nivel y entregables en HTML para publicar en un repositorio GitHub con tema claro/oscuro e impresión.</p>
+
+<h2 id="f0">2 · Fase 0 — Encuadre</h2>
+<ul class="tl">
+<li><span class="step">Contexto del proyecto</span><div>Se revisaron los documentos del proyecto (configuración REM de Tongoy, DEIS: 105321 CESFAM Tongoy, 105405 PSR Guanaqueros, 201178 SUR) para afinar definiciones antes de analizar.</div></li>
+<li><span class="step">Confirmación + preguntas críticas</span><div>Se entregó un resumen del encuadre y se levantaron las dudas clave: definición operacional de <b>ENT</b>, de <b>atención efectiva</b>, periodo, unidad de análisis (persona vs atención) y la versión de la ficha técnica 2026. Se propuso una agrupación CIE-10 a validar.</div></li>
+</ul>
+
+<h2 id="base1">3 · Base 1 — Auditoría y hallazgos</h2>
+<p class="src">Archivo: <code>ANONIMIZADO_BDCOMGES9_1_ENE_DIC_26.csv</code> · UTF-8 con BOM · delimitador <code>;</code> · scripts <code>01_profile.py</code>, <code>02_categoricals.py</code>.</p>
+<ul class="tl">
+<li><span class="step">Dimensiones</span><div><span class="k">7.649</span> atenciones, 23 columnas, <span class="k">6.504</span> personas, rango 01-01 a 15-12-2026.</div></li>
+<li><span class="step">Hallazgo de alcance</span><div>La base cubría <b>40 establecimientos</b> de toda la red de urgencia de la comuna, no solo el SUR Tongoy: al exportar con "todos" los centros se trajo la red completa. Se decidió analizar la red (como corresponde al 9.1) y agregar un foco local.</div></li>
+<li><span class="step">Hallazgo de privacidad</span><div>La columna <b>Domicilio</b> llegó con calle y número <b>sin anonimizar</b>. Se eliminó (Ley 19.628/20.584) y el territorio se aproximó por Establecimiento de Inscripción. Los identificadores (ID_PERSONA, ID_PROFESIONAL) ya venían seudonimizados.</div></li>
+<li><span class="step">Estructura del dato</span><div>Una fila por atención de urgencia, con la <b>cita de seguimiento anexada</b> (Fecha cita, Cita = prestación, Estamento, Estado Cita). Vacías en 16,6% = sin derivación.</div></li>
+<li><span class="step">Composición</span><div>La base venía prefiltrada a trazadores: <b>ENT 6.901</b> (HTA I10–I15, Diabetes E10–E14, Asma/EPOC J40–J47) + <b>causas externas 748</b> (lesión autoinfligida, agresión, maltrato). Estas últimas se trataron agregadas y con cuidado (continuidad de salud mental/violencia), sin detalle de mecanismo.</div></li>
+<li><span class="step">Calidad</span><div>Tiempo de Atención 33% faltante, 1 negativo, outliers &gt;6h (winsorizados P99); campo ambiguo (no distingue espera de duración) → no se calculó la meta C2 ≤30 min. Diagnóstico/Motivo de baja utilidad.</div></li>
+</ul>
+
+<h2 id="constr">4 · Construcción del análisis</h2>
+<ul class="tl">
+<li><span class="step">03_build.py</span><div>Dataset limpio + <code>analysis.json</code>. Variables derivadas: ID, localidad, tramo etario, grupo CIE-10, turno, semana epidemiológica, ESI agrupado, y flags de derivación / atención efectiva / días urgencia→cita. IC95% por método de <b>Wilson</b>.</div></li>
+<li><span class="step">04_diag.py</span><div>Se confirmó la <b>censura a la derecha</b> en nov–dic (en diciembre 48% sin cita generada + 18% citadas pendientes) → se definieron ventanas maduras (ene–oct, ene–sep) como lectura estable.</div></li>
+<li><span class="step">05_patch.py / 06_cube.py</span><div>Se añadieron madurez, estado por mes (censura) y seguimiento de causas externas; y un <b>cubo por tipo de dispositivo</b> para el filtro del dashboard.</div></li>
+<li><span class="step">10_informe.py / 11_dashboard.py</span><div>Informe (≈20 gráficos, interpretación Dato→Lectura→Recomendación→Limitación, heatmap hora×día) y dashboard filtrable. <b>Chart.js empaquetado localmente</b> (<code>npm pack chart.js@4.4.1</code>) porque el CDN está bloqueado en el entorno de verificación.</div></li>
+<li><span class="step">20_verify.py / 21_filter.py</span><div>Verificación con <b>Playwright headless</b> (Chromium): sin errores de consola, los gráficos instancian, el tema claro/oscuro alterna y el filtro recalcula. Se corrigió un bug de "canvas already in use" al re-renderizar (se separó el registro de instancias vivas).</div></li>
+</ul>
+
+<h2 id="red">5 · Resultados de la red (cotejo con el total)</h2>
+<ul class="tight">
+<li><b>COMGES 9.1 ene–dic = 66,8%</b> (IC95 65,7–67,9; 4.610/6.901). Madura ene–oct <b>69,1%</b>.</li>
+<li>Entre los citados, 80% asiste → la fuga principal es la <b>no-derivación</b> (1.141 ENT sin cita, 16,5%), no la inasistencia.</li>
+<li>Índice de urgencialización C4–C5 = <b>61,4%</b> (máx SAPU 77,7%).</li>
+<li>Reconsultantes ENT ≥3: 179 personas. Previsión FONASA A+B ~71%.</li>
+</ul>
+
+<h2 id="repo">6 · Repositorio GitHub</h2>
+<ul class="tl">
+<li><span class="step">Conexión</span><div><code>list_repos</code> → <code>add_repo</code> (push) → clone de <code>ismaelvasquezl/SUR_stats</code> (repo vacío recién creado).</div></li>
+<li><span class="step">Estructura y privacidad</span><div><code>index.html</code> (portada), los HTML, y un <code>.gitignore</code> que bloquea <code>*.csv</code>/<code>*.xlsx</code>/<code>data/</code>: <b>la base a nivel de registro no se versiona</b>; se publican solo agregados (celdas n&lt;5 suprimidas).</div></li>
+<li><span class="step">Publicación</span><div>Commit inicial a <code>main</code> + push. GitHub Pages queda a un paso (lo habilita el usuario en Settings → Pages → main / root).</div></li>
+</ul>
+
+<h2 id="vig">7 · La ficha 2026 y el hallazgo de vigencia</h2>
+<p class="src">Documento: <code>Orientaciones-Tecnicas-COMGES-2026_Version-FINAL-JULIO.pdf</code> (146 páginas).</p>
+<ul class="tl">
+<li><span class="step">Verificación</span><div>Se buscó el indicador en todo el documento. <b>El COMGES 9.1 ya no existe en 2026</b>: los compromisos se reorganizan en N°1 a N°6 (+ indicadores de monitoreo obligatorio). La tabla "Nivel de aplicación" lista 1.1, 1.2, 2.1… sin ningún 9.x; y en 146 páginas no aparecen "no transmisibles", "hipertensión", "crisis", "descompensación" ni "reconsulta".</div></li>
+<li><span class="step">Decisión</span><div>Se calcula como <b>indicador interno de gestión del establecimiento</b> (criterio histórico 2021–2024). Se corrigió la nota en el informe de red (de "por validar ficha 2026" a "no vigente en norma").</div></li>
+</ul>
+
+<h2 id="ty">8 · Base depurada Tongoy–Guanaqueros</h2>
+<p class="src">Archivo: <code>TY_GNQ_ANONIMIZADO_BDCOMGES9_1_ENE_DIC_26.csv</code> · <b>cp1252/Latin-1</b> · scripts <code>30_ty.py</code>, <code>31_ty_build.py</code>, <code>32_ty_informe.py</code>.</p>
+<ul class="tl">
+<li><span class="step">Estructura</span><div>7.649 filas pero solo <span class="k">170 reales</span> (SAPU Tongoy 169 + Posta Guanaqueros 1); el resto, filas vacías de relleno del export de Excel. 144 personas.</div></li>
+<li><span class="step">Limpieza de pertinencia</span><div>El equipo revisó la <b>atingencia del seguimiento al diagnóstico</b> y dejó en blanco <b>26 citas</b> no pertinentes (17 que figuraban como "VISITADO"), encabezadas por la <b>toma de muestra</b> (TENS). Así, atención efectiva = cita VISITADO clínicamente coherente.</div></li>
+<li><span class="step">Resultado</span><div><b>COMGES 9.1 pertinente = 50,3%</b> (80/159; IC95 42,6–58,0); madura 54,2%. Cotejo: crudo 61,0% → pertinente 50,3% → red 66,8%. Por patología <b>HTA 37,9%</b> (brecha), Diabetes 43,8%, Asma 60,0%. Fuga: 61 ENT sin derivación pertinente.</div></li>
+</ul>
+
+<h2 id="temp">9 · Temporalidad y ciclo vital</h2>
+<p class="src">Script <code>33_ty_temporal.py</code> (sección 6 del informe TY).</p>
+<ul class="tight">
+<li><b>Turno</b>: hábil diurno 59,3% vs inhábil (noche/fin de semana) 41,0%.</li>
+<li><b>Franja</b>: Mañana 65,9% · Tarde 55,9% · <b>Noche 30,0%</b>.</li>
+<li><b>Ciclo vital</b>: Infancia 55,6% · Adolescencia 53,3% · Adultez 50,7% · Persona mayor 47,1%.</li>
+<li><b>Latencia urgencia→cita</b>: mediana 4 días; 62,5% ≤7 días; cola de 17 a 31+ días. Similar entre asistidas y no presentadas → la brecha es de generación/confirmación de la cita, no de espera.</li>
+</ul>
+
+<h2 id="pchart">10 · Carta de control y criterios de pertinencia</h2>
+<p class="src">Script <code>34_pchart_criterios.py</code>.</p>
+<ul class="tl">
+<li><span class="step">p-chart</span><div>Centro p̄ = 54,2% (meses maduros), límites 3σ variables según n. <b>Enero quedó bajo el límite inferior</b> (17,6% vs LCI 18,0%) = señal de causa especial; el resto es variación común (ruido), no deterioro.</div></li>
+<li><span class="step">Criterios — hallazgo clave</span><div>La pertinencia <b>no es automatizable del todo</b>: se verificó que una misma prestación ("toma de muestra") fue pertinente en 1 caso de HTA y no en 3, e igual en asma. Una regla por prestación da 44,7%, no 50,3%.</div></li>
+<li><span class="step">Solución reproducible</span><div><code>calcular_comges91.py</code> calcula sobre el archivo <b>ya depurado</b> (reproduce 50,3% exacto) y hace un <b>pre-chequeo QA</b> de prestaciones a revisar; <code>criterios_pertinencia.json</code> es la guía editable. El número autoritativo sigue siendo la depuración manual del equipo.</div></li>
+</ul>
+
+<h2 id="dec">11 · Decisiones metodológicas</h2>
+<div class="card" style="overflow:auto"><table>
+<thead><tr><th>Decisión</th><th>Criterio adoptado</th><th>Motivo</th></tr></thead><tbody>
+<tr><td>Definición de ENT</td><td>HTA I10–I15, Diabetes E10–E14, Asma/EPOC J40–J47</td><td>Núcleo cardiometabólico-respiratorio; coherente con los datos de la base</td></tr>
+<tr><td>Atención efectiva</td><td>Cita "VISITADO" <b>pertinente</b> al diagnóstico</td><td>Evita contar seguimientos no atingentes (p. ej. toma de muestra)</td></tr>
+<tr><td>Intervalos de confianza</td><td>Wilson 95%</td><td>Apropiado para proporciones con n pequeño</td></tr>
+<tr><td>Censura nov–dic</td><td>Ventana madura ene–oct como lectura estable</td><td>Las citas recientes aún no maduran</td></tr>
+<tr><td>Privacidad</td><td>Eliminar domicilio, supresión n&lt;5, agregados, causas externas sin mecanismo</td><td>Ley 19.628 / 20.584</td></tr>
+<tr><td>Alcance</td><td>Red completa (cotejo) + establecimiento (pertinente)</td><td>La base trae toda la comuna; el foco local es el dispositivo propio</td></tr>
+</tbody></table></div>
+
+<h2 id="fix">12 · Correcciones (transparencia)</h2>
+<div class="fix"><b>Archivo repetido.</b> La segunda entrega resultó <b>idéntica</b> a la primera (comparación celda a celda: 0 cambios, mismos 40 establecimientos). Se informó en vez de calcular sobre una base equivocada; el usuario reenvió el archivo correcto (TY_GNQ).</div>
+<div class="fix"><b>Regla de pertinencia mal planteada.</b> El primer intento usó una "lista de bloqueo" por prestación que descartaba prestaciones que el equipo sí había mantenido (daba 44,7%). Se corrigió al enfoque correcto: calcular sobre el archivo ya depurado (50,3% exacto) + QA de casos a revisar, reconociendo que la pertinencia es caso a caso.</div>
+
+<h2 id="std">13 · Estándares técnicos</h2>
+<ul class="tight">
+<li>Procesamiento reproducible en <b>Python/pandas</b>; IC95% Wilson; semilla y pasos numerados.</li>
+<li>Entregables <b>HTML autocontenidos</b> con Chart.js embebido → funcionan en GitHub Pages sin CDN.</li>
+<li>Tema <b>claro/oscuro</b> (CSS variables + localStorage), botón de impresión, paleta apta para <b>daltonismo</b> (Okabe-Ito).</li>
+<li>Verificación visual con render <b>headless</b> antes de publicar.</li>
+<li>Solo <b>datos agregados</b> en el repo; base a nivel de registro excluida por <code>.gitignore</code>.</li>
+</ul>
+
+<h2 id="commits">14 · Cronología de commits</h2>
+<div class="card" style="overflow:auto"><table>
+<thead><tr><th>Commit</th><th>Fecha</th><th>Contenido</th></tr></thead><tbody>
+<tr><td><code>9f08cf5</code></td><td>16-12</td><td>Análisis red completa: informe + dashboard + README + .gitignore</td></tr>
+<tr><td><code>4d366ef</code></td><td>16-12</td><td>Informe Tongoy–Guanaqueros (pertinente, 50,3%); corrige vigencia 2026; portada 3 tarjetas</td></tr>
+<tr><td><code>b5155c3</code></td><td>17-12</td><td>Sección de oportunidad temporal (turno/franja/latencia) y ciclo vital</td></tr>
+<tr><td><code>7f3e953</code></td><td>17-12</td><td>Carta de control (p-chart) + criterios de pertinencia + script reproducible</td></tr>
+<tr><td><i>(este)</i></td><td>17-12</td><td>Nota de vigencia en el dashboard + esta bitácora</td></tr>
+</tbody></table></div>
+
+<h2 id="lim">15 · Limitaciones y pendientes</h2>
+<ul class="tight">
+<li>Indicador <b>no vigente</b> en el COMGES 2026 → cálculo interno, sin meta ministerial.</li>
+<li><b>n local bajo</b> (159 ENT): intervalos amplios; cautela en cortes mensuales/subgrupos.</li>
+<li>La <b>pertinencia</b> se define por revisión manual; conviene mantener la guía y resolver las ambiguas (toma de muestra) cada mes.</li>
+<li>Pendiente: cerrar el análisis de <b>enero</b> (causa especial del p-chart); per cápita por establecimiento para tasas; pirámide por sexo (falta la variable).</li>
+</ul>
+
+<p class="foot">Bitácora del repositorio <b>SUR_stats</b> · 16–17 dic 2026 · elaboración propia · documento para validación técnica interna.</p>
+</div>
+<script>
+(function(){let t='light';try{t=localStorage.getItem('comges_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+ document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent=t==='dark'?'☀ Claro':'🌙 Oscuro';})();
+document.getElementById('themeBtn').onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+ document.documentElement.setAttribute('data-theme',t);this.textContent=t==='dark'?'☀ Claro':'🌙 Oscuro';try{localStorage.setItem('comges_theme',t)}catch(e){}};
+</script>
+</body></html>
